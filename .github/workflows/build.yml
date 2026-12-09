@@ -51,6 +51,3 @@ jobs:
         with:
           name: kids-math-apk
           path: bin/*.apk
-        with:
-          name: kids-math-apk
-          path: bin/*.apk
