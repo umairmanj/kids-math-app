@@ -32,15 +32,17 @@ jobs:
 
       - name: Configure pre-installed Android SDK & Build-Tools
         run: |
+          set +o pipefail
           mkdir -p ~/.buildozer/android/platform
           cp -r /usr/local/lib/android/sdk ~/.buildozer/android/platform/android-sdk
           mkdir -p ~/.buildozer/android/platform/android-sdk/tools/bin
           ln -sf ~/.buildozer/android/platform/android-sdk/cmdline-tools/latest/bin/sdkmanager ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager
           yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk --licenses
-          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33" "ndk;25b"
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33" "ndk;25.2.9519653"
 
       - name: Build APK with Buildozer
         run: |
+          set +o pipefail
           yes | buildozer -v android debug
 
       - name: Upload APK artifact
