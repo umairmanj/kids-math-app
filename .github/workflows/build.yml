@@ -1,4 +1,10 @@
-name: Build Android APK
+- name: Build APK with Buildozer
+        env:
+          ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROIDNDK: /home/runner/.buildozer/android/platform/android-sdk/ndk/25.2.9519653
+        run: |
+          set +o pipefail
+          yes | buildozer -v android debug
 
 on:
   push:
